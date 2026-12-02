@@ -2,38 +2,150 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bellearc</title>
-<meta name="description" content="Bellearc は、業務で使うアプリを自社で開発・提供しています。">
+<meta name="description" content="Bellearc は、業務で使うアプリを自社で企画・開発・提供しています。建設現場の資材発注・管理アプリ「KYO-NETSU」を提供しています。">
+<meta name="theme-color" content="#fafaf7">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bellearc">
+<meta property="og:title" content="Bellearc">
+<meta property="og:description" content="Bellearc は、業務で使うアプリを自社で企画・開発・提供しています。建設現場の資材発注・管理アプリ「KYO-NETSU」を提供しています。">
+<link rel="icon" href="assets/bellearc-logo.jpeg" type="image/jpeg">
+<link rel="apple-touch-icon" href="assets/bellearc-logo.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;600&display=swap">
 <link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
 </head>
 <body>
-<header><div class="wrap">
-  <a class="brand" href="./">Bellearc</a>
-  <nav><a href="#apps">アプリ</a><a href="#about">概要</a><a href="#contact">お問い合わせ</a></nav>
-</div></header>
-<main><div class="wrap">
-  <h1>現場の仕事を、アプリで少し楽に。</h1>
-  <p class="lead">Bellearc は、業務で使うアプリを自社で開発・提供しています。</p>
-
-  <h2 id="apps">アプリ</h2>
-  <div class="card">
-    <h3>KYO-NETSU</h3>
-    <p><span class="tag">iPhone</span> <span class="tag">業務用</span></p>
-    <p>建設現場の資材の発注・製作・納品をまとめて管理するアプリです。</p>
-    <p><a href="kyo-netsu/">アプリの紹介</a> ・ <a href="kyo-netsu/support/">サポート</a> ・ <a href="kyo-netsu/privacy/">プライバシーポリシー</a></p>
+<a class="skip" href="#main">本文へ移動</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="brand-badge"><img class="logo-img" src="assets/bellearc-logo.jpeg" alt="" width="1019" height="967"></span>
+      <span class="brand-name">Bellearc</span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">MENU</button>
+    <nav class="nav" id="site-nav" aria-label="サイト内">
+      <a href="#about">私たちについて</a>
+      <a href="#product">KYO-NETSU</a>
+      <a href="#values">大切にしていること</a>
+      <a href="#company">概要</a>
+      <a class="to-contact" href="#contact">お問い合わせ</a>
+    </nav>
   </div>
-
-  <h2 id="about">概要</h2>
-  <dl>
-    <dt>名称</dt><dd>Bellearc</dd>
-    <dt>代表</dt><dd>呉屋 彩葉</dd>
-    <dt>事業内容</dt><dd>自社アプリの開発・提供</dd>
-  </dl>
-
-  <h2 id="contact">お問い合わせ</h2>
-  <p>メール：<a href="mailto:info@bellearcstay.com">info@bellearcstay.com</a></p>
-</div></main>
-<footer><div class="wrap">&copy; 2026 Bellearc</div></footer>
+</header>
+<main id="main">
+<section class="hero" aria-label="はじめに">
+  <div class="hero-grid">
+    <div class="hero-logo"><img src="assets/bellearc-logo.jpeg" alt="Bellearc" width="1019" height="967"></div>
+    <div class="hero-text">
+      <p class="hero-label">業務用アプリの企画・開発・提供</p>
+      <h1><span>仕事の流れに、</span><span>ちょうどいい道具を。</span></h1>
+      <p class="hero-lead">Bellearc は、業務で使うアプリを自社で企画・開発し、提供しています。いまは建設現場の資材発注・管理アプリ「KYO-NETSU」を提供しています。</p>
+      <div class="hero-links"><a class="arrow-link" href="#product">KYO-NETSU について</a><a class="arrow-link" href="#contact">お問い合わせ</a></div>
+    </div>
+  </div>
+</section>
+<section class="chapter" id="about">
+  <div class="wrap chapter-grid">
+    <div class="chapter-label reveal"><span class="no">01</span><h2>私たちについて</h2></div>
+    <div class="chapter-body">
+      <p class="statement reveal">現場で使われる道具として、<br>まっすぐ役に立つアプリをつくる。</p>
+      <p class="reveal">Bellearc は、業務で使うアプリを自社で企画・開発し、提供しています。紙や電話、表計算ソフトで回している仕事の流れを、使う人と一緒に確かめながら、アプリの形に置き換えていきます。</p>
+      <ul class="rows">
+        <li class="reveal"><h3>企画</h3><p>仕事の流れと困っていることを聞き取り、必要な機能を決めます。</p></li>
+        <li class="reveal"><h3>開発</h3><p>iPhone・Android・ブラウザで使えるアプリをつくります。</p></li>
+        <li class="reveal"><h3>提供・運用</h3><p>使い始めてからも、問い合わせへの対応と改善を続けます。</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="chapter" id="product">
+  <div class="wrap chapter-grid">
+    <div class="chapter-label reveal"><span class="no">02</span><h2>KYO-NETSU</h2></div>
+    <div class="chapter-body">
+      <p class="product-name reveal">KYO-NETSU</p>
+      <p class="product-kind reveal">建設現場の資材発注・管理アプリ</p>
+      <p class="reveal">建設現場の資材の発注から、承認・製作・納品までを1つのアプリでつなぎます。誰が何をいつ頼み、いまどこまで進んでいるかを、関わる人が同じ画面で確かめられます。</p>
+      <ol class="steps" aria-label="発注の流れ">
+        <li><span class="n">1</span><h4>発注</h4><p>現場の担当者が資材を頼む</p></li>
+        <li><span class="n">2</span><h4>承認</h4><p>内容を確かめて承認する</p></li>
+        <li><span class="n">3</span><h4>製作</h4><p>製作の担当者が進み具合を残す</p></li>
+        <li><span class="n">4</span><h4>納品</h4><p>写真を添えて納品を記録する</p></li>
+      </ol>
+      <dl class="spec reveal">
+        <div><dt>対応する端末</dt><dd>iPhone</dd></div>
+        <div><dt>主な機能</dt><dd>発注と状態の管理、発注ごとのやり取りと写真、プッシュ通知、通信が途切れたときの閲覧</dd></div>
+        <div><dt>ご利用</dt><dd>導入先の会社の社内専用です</dd></div>
+      </dl>
+      <div class="links reveal">
+        <a class="arrow-link" href="kyo-netsu/">詳しく見る</a>
+        <a class="arrow-link" href="kyo-netsu/support/">サポート</a>
+        <a class="arrow-link" href="kyo-netsu/privacy/">プライバシーポリシー</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="chapter" id="values">
+  <div class="wrap chapter-grid">
+    <div class="chapter-label reveal"><span class="no">03</span><h2>大切にしていること</h2></div>
+    <div class="chapter-body">
+      <ul class="rows" style="margin-top:0">
+        <li class="reveal"><h3>安全を先に</h3><p>業務の情報を預かるので、使える人と見られる範囲の確認はサーバーで行い、管理者の操作には2段階認証を使います。端末に残す情報も最小限にします。</p></li>
+        <li class="reveal"><h3>現場で使える</h3><p>状態は色だけでなく文字でも示し、電波の弱い場所でも一度見た情報は確かめられるようにしています。</p></li>
+        <li class="reveal"><h3>続けて支える</h3><p>公開して終わりにせず、問い合わせに応え、使う人の声をもとに直していきます。</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="chapter" id="company">
+  <div class="wrap chapter-grid">
+    <div class="chapter-label reveal"><span class="no">04</span><h2>概要</h2></div>
+    <div class="chapter-body">
+      <table class="company reveal">
+        <tbody>
+          <tr><th scope="row">名称</th><td>Bellearc</td></tr>
+          <tr><th scope="row">代表</th><td>呉屋 彩葉</td></tr>
+          <tr><th scope="row">事業内容</th><td>業務用アプリの企画・開発・提供</td></tr>
+          <tr><th scope="row">提供中のアプリ</th><td>KYO-NETSU（建設現場の資材発注・管理アプリ）</td></tr>
+          <tr><th scope="row">連絡先</th><td><a href="mailto:info@bellearcstay.com">info@bellearcstay.com</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section class="chapter" id="contact">
+  <div class="wrap chapter-grid">
+    <div class="chapter-label reveal"><span class="no">05</span><h2>お問い合わせ</h2></div>
+    <div class="chapter-body">
+      <p class="reveal">アプリについてのご質問・ご相談は、メールでご連絡ください。</p>
+      <a class="mail-big reveal" href="mailto:info@bellearcstay.com">info@bellearcstay.com</a>
+      <p class="small-note reveal">KYO-NETSU をお使いの方で、ログインや使い方にお困りの場合は、まず社内の管理者にご連絡ください。</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <a class="brand" href="./">
+        <span class="brand-badge"><img class="logo-img" src="assets/bellearc-logo.jpeg" alt="" width="1019" height="967"></span>
+        <span class="brand-name">Bellearc</span>
+      </a>
+      <nav class="footer-nav" aria-label="フッター">
+        <a href="#about">私たちについて</a>
+        <a href="kyo-netsu/">KYO-NETSU</a>
+        <a href="#company">概要</a>
+        <a href="kyo-netsu/support/">サポート</a>
+        <a href="#contact">お問い合わせ</a>
+        <a href="kyo-netsu/privacy/">プライバシーポリシー</a>
+      </nav>
+    </div>
+    <p class="copyright">&copy; <span data-year>2026</span> Bellearc</p>
+  </div>
+</footer>
 </body>
 </html>
