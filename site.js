@@ -43,27 +43,21 @@
     targets.forEach(function (el) { el.classList.add("in"); });
   }
 
-  // スクロールで進む「発注の流れ」
-  var track = document.querySelector(".flow-track");
-  if (track) {
-    var steps = track.querySelectorAll(".flow-steps li");
-    var bar = track.querySelector(".flow-bar span");
-    var useSticky = !reduce && window.innerHeight >= 560;
-    if (!useSticky) {
-      doc.classList.add("no-sticky");
-    } else {
-      var onFlow = function () {
-        var r = track.getBoundingClientRect();
-        var total = track.offsetHeight - window.innerHeight;
-        var p = total > 0 ? Math.min(Math.max(-r.top / total, 0), 1) : 1;
-        var idx = Math.min(steps.length - 1, Math.floor(p * steps.length));
-        steps.forEach(function (li, i) { li.classList.toggle("on", i <= idx); });
-        if (bar) bar.style.transform = "scaleX(" + p + ")";
-      };
-      window.addEventListener("scroll", onFlow, { passive: true });
-      window.addEventListener("resize", onFlow);
-      onFlow();
-    }
+  // 「発注の流れ」：読み進めると線が伸び、届いた段が点く（画面は止めない）
+  var tl = document.querySelector(".timeline");
+  if (tl) {
+    var items = tl.querySelectorAll(".flow-steps li");
+    var fill = tl.querySelector(".flow-line span");
+    var onTl = function () {
+      var mark = window.innerHeight * 0.62;
+      var r = tl.getBoundingClientRect();
+      var p = reduce ? 1 : Math.min(Math.max((mark - r.top) / r.height, 0), 1);
+      if (fill) fill.style.transform = "scaleY(" + p + ")";
+      items.forEach(function (li) { li.classList.toggle("on", reduce || li.getBoundingClientRect().top + 12 < mark); });
+    };
+    window.addEventListener("scroll", onTl, { passive: true });
+    window.addEventListener("resize", onTl);
+    onTl();
   }
 
   // いま読んでいる所を上の帯で示す

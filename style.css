@@ -120,29 +120,30 @@ a:hover { text-decoration: underline; }
 .chip .arrow { color: var(--muted); font-weight: 400; }
 .chip-sep { color: var(--muted); align-self: center; }
 
-/* ---------- スクロールで進む流れ ---------- */
-.flow { background: var(--bg); }
-.flow-track { height: 360vh; position: relative; }
-.flow-sticky { position: sticky; top: 52px; height: calc(100vh - 52px); display: flex; flex-direction: column; justify-content: center; }
-.flow-head { text-align: center; margin-bottom: 48px; }
-.flow-steps { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 980px; }
-.flow-steps li { padding: 26px 22px 28px; border-radius: 18px; background: var(--tile); opacity: .35; transform: scale(.97); transition: opacity .5s var(--ease), transform .5s var(--ease); }
-.flow-steps li.on { opacity: 1; transform: none; }
+/* ---------- スクロールで伸びる線でつなぐ流れ（画面は止めない） ---------- */
+.flow { background: var(--bg); padding: 104px 0; }
+.flow-head { text-align: center; margin-bottom: 56px; }
+.timeline { position: relative; max-width: 640px; margin: 0 auto; }
+.flow-line { position: absolute; left: 15px; top: 10px; bottom: 10px; width: 2px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.flow-line span { display: block; width: 100%; height: 100%; background: var(--btn); transform: scaleY(1); transform-origin: top; }
+.flow-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 44px; }
+.flow-steps li { position: relative; padding-left: 60px; }
+.flow-steps li::before { content: ""; position: absolute; left: 7px; top: 3px; width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--btn); background: var(--btn); transition: background .4s var(--ease), border-color .4s var(--ease); }
 .flow-steps .n { font-size: 14px; color: var(--muted); font-weight: 600; }
-.flow-steps h3 { font-size: 28px; margin: 6px 0 8px; font-weight: 700; }
-.flow-steps p { margin: 0; font-size: 15px; color: var(--muted); line-height: 1.5; }
-.flow-bar { max-width: 980px; margin: 28px auto 0; height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; }
-.flow-bar span { display: block; height: 100%; width: 100%; background: var(--btn); transform: scaleX(0); transform-origin: left; }
+.flow-steps h3 { font-size: 28px; margin: 4px 0 8px; font-weight: 700; }
+.flow-steps p { margin: 0; font-size: 16px; color: var(--muted); line-height: 1.6; }
+/* JS があるときだけ、まだ届いていない段を薄くする（JS なし・動きを止める設定では全部見える） */
+.js .flow-line span { transform: scaleY(0); }
+.js .flow-steps li { opacity: .3; transform: translateY(14px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+.js .flow-steps li::before { background: var(--bg); border-color: var(--line); }
+.js .flow-steps li.on { opacity: 1; transform: none; }
+.js .flow-steps li.on::before { background: var(--btn); border-color: var(--btn); }
 @media (max-width: 833px) {
-  .flow-steps { grid-template-columns: 1fr 1fr; }
+  .flow { padding: 80px 0; }
+  .flow-head { margin-bottom: 40px; }
   .flow-steps h3 { font-size: 22px; }
-  .flow-head { margin-bottom: 28px; }
+  .flow-steps { gap: 36px; }
 }
-/* 動きを止める設定・JS なし・低い画面では、ふつうに並べる */
-.no-sticky .flow-track { height: auto; }
-.no-sticky .flow-sticky { position: static; height: auto; padding: 88px 22px; }
-.no-sticky .flow-steps li { opacity: 1; transform: none; }
-.no-sticky .flow-bar { display: none; }
 
 /* ---------- タイル ---------- */
 .tiles-section { padding: 12px 0 88px; }
@@ -223,7 +224,7 @@ a:hover { text-decoration: underline; }
 /* ---------- 本物のアプリの画面（架空のデータ）を iPhone の枠に入れて見せる ---------- */
 .phone { width: 290px; flex: none; padding: 9px; border-radius: 52px; background: #1d1d1f; box-shadow: 0 0 0 1.5px #3a3a3c inset, 0 30px 60px -20px rgba(0, 0, 0, .35); }
 .phone img { width: 100%; border-radius: 44px; }
-.stage { display: flex; justify-content: center; align-items: flex-end; gap: 28px; padding: 56px 22px 0; height: 560px; overflow: hidden; }
+.stage { display: flex; justify-content: center; align-items: flex-start; gap: 28px; padding: 56px 22px 0; height: 560px; overflow: hidden; }
 .stage .phone:nth-child(1), .stage .phone:nth-child(3) { transform: translateY(70px); }
 .js .stage .phone { transition: transform 1.2s var(--ease), opacity 1.2s var(--ease); }
 .js .stage:not(.in) .phone { opacity: 0; transform: translateY(160px); }

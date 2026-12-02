@@ -15,8 +15,8 @@
 <meta property="og:description" content="Bellearc は、業務で使うアプリを自社で企画・開発・提供しています。建設現場の資材発注・管理アプリ「KYO-NETSU」を提供しています。">
 <link rel="icon" href="assets/bellearc-logo.jpeg" type="image/jpeg">
 <link rel="apple-touch-icon" href="assets/bellearc-logo.jpeg">
-<link rel="stylesheet" href="style.css">
-<script src="site.js" defer></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script src="site.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -59,21 +59,19 @@
 <p class="caption">画面は架空のデータで表示しています。</p>
 
 <section class="flow" aria-label="発注の流れ">
-  <div class="flow-track">
-    <div class="flow-sticky">
-      <div class="wrap">
-        <div class="flow-head">
-          <h2 class="headline md">発注から納品まで、<br>同じ画面で。</h2>
-          <p class="subhead subtle">誰が何を頼み、いまどこまで進んでいるか。関わる人がみんなで確かめられます。</p>
-        </div>
-        <ol class="flow-steps">
-          <li><span class="n">1</span><h3>発注</h3><p>現場の担当者が、資材を発注します。</p></li>
-          <li><span class="n">2</span><h3>承認</h3><p>管理の担当者が内容を確かめて、承認します。</p></li>
-          <li><span class="n">3</span><h3>製作</h3><p>製作の担当者が、受け付けて進み具合を残します。</p></li>
-          <li><span class="n">4</span><h3>納品</h3><p>写真を添えて、現場への納品を記録します。</p></li>
-        </ol>
-        <div class="flow-bar" aria-hidden="true"><span></span></div>
-      </div>
+  <div class="wrap">
+    <div class="flow-head">
+      <h2 class="headline md">発注から納品まで、<br>同じ画面で。</h2>
+      <p class="subhead subtle">誰が何を頼み、いまどこまで進んでいるか。関わる人がみんなで確かめられます。</p>
+    </div>
+    <div class="timeline">
+      <div class="flow-line" aria-hidden="true"><span></span></div>
+      <ol class="flow-steps">
+        <li><span class="n">1</span><h3>発注</h3><p>現場の担当者が、資材を発注します。</p></li>
+        <li><span class="n">2</span><h3>承認</h3><p>管理の担当者が内容を確かめて、承認します。</p></li>
+        <li><span class="n">3</span><h3>製作</h3><p>製作の担当者が、受け付けて進み具合を残します。</p></li>
+        <li><span class="n">4</span><h3>納品</h3><p>写真を添えて、現場への納品を記録します。</p></li>
+      </ol>
     </div>
   </div>
 </section>
