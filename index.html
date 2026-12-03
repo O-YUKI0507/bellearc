@@ -2,9 +2,10 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bellearc_STAY｜仕事の流れに、ちょうどいい道具を。</title>
-<meta name="description" content="Bellearc（ベルアーク）は、業務で使うアプリを自社で企画・開発・提供しています。建設現場の資材発注・管理アプリ「KYO-NETSU」を提供しています。">
+<meta name="description" content="Bellearc（ベルアーク）は、業務で使うアプリを自社で企画・開発・提供しています。建設現場の資材発注・管理アプリ「KYO-NETSU」を提供し、ふたりの共有カレンダー「ふたりんく」を準備しています。">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://bellearcstay.com/">
@@ -12,13 +13,18 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bellearc_STAY">
 <meta property="og:title" content="Bellearc_STAY｜仕事の流れに、ちょうどいい道具を。">
-<meta property="og:description" content="Bellearc（ベルアーク）は、業務で使うアプリを自社で企画・開発・提供しています。建設現場の資材発注・管理アプリ「KYO-NETSU」を提供しています。">
+<meta property="og:description" content="Bellearc（ベルアーク）は、業務で使うアプリを自社で企画・開発・提供しています。建設現場の資材発注・管理アプリ「KYO-NETSU」を提供し、ふたりの共有カレンダー「ふたりんく」を準備しています。">
+<meta property="og:image" content="https://bellearcstay.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bellearc のロゴ">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon-48.png" type="image/png" sizes="48x48">
 <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Bellearc_STAY","alternateName":["Bellearc","ベルアーク"],"url":"https://bellearcstay.com/"},{"@context":"https://schema.org","@type":"Organization","name":"Bellearc","alternateName":"ベルアーク","url":"https://bellearcstay.com/","logo":"https://bellearcstay.com/assets/icon-192.png","email":"info@bellearcstay.com"}]</script>
-<link rel="stylesheet" href="style.css?v=2">
-<script src="site.js?v=2" defer></script>
+<link rel="stylesheet" href="style.css?v=4">
+<script src="site.js?v=4" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -28,6 +34,7 @@
     <button class="menu-btn" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="site-nav"></button>
     <nav class="nav" id="site-nav" aria-label="サイト内">
       <a href="#product">KYO-NETSU</a>
+      <a href="hutalink/">ふたりんく</a>
       <a href="#about">私たちについて</a>
       <a href="#company">概要</a>
       <a href="kyo-netsu/support/">サポート</a>
@@ -38,10 +45,10 @@
 <main id="main">
 <section class="hero" aria-label="Bellearc">
   <div class="wrap">
-    <div class="logo-stage reveal"><img src="assets/bellearc-logo.jpeg" alt="Bellearc" width="1019" height="967"></div>
-    <h1 class="headline reveal">仕事の流れに、<br>ちょうどいい道具を。</h1>
-    <p class="subhead subtle reveal">Bellearc は、業務で使うアプリを自社で企画・開発し、提供しています。</p>
-    <div class="ctas reveal"><a class="more" href="#product">KYO-NETSU を見る</a><a class="more" href="#contact">お問い合わせ</a></div>
+    <div class="logo-stage"><img src="assets/bellearc-logo.jpeg" alt="Bellearc" width="1019" height="967"></div>
+    <h1 class="headline">仕事の流れに、<br>ちょうどいい道具を。</h1>
+    <p class="subhead subtle">Bellearc は、業務で使うアプリを自社で企画・開発し、提供しています。</p>
+    <div class="ctas"><a class="more" href="#product">KYO-NETSU を見る</a><a class="more" href="#hutalink">ふたりんくを見る</a><a class="more" href="#contact">お問い合わせ</a></div>
   </div>
 </section>
 
@@ -111,8 +118,34 @@
       <h3>お問い合わせ</h3>
       <p class="subtle">アプリについてのご質問・ご相談は、メールでどうぞ。</p>
       <div class="ctas"><a class="btn" href="mailto:info@bellearcstay.com">メールを送る</a></div>
-      <p style="margin-top:14px;font-size:15px" class="subtle">info@bellearcstay.com</p>
+      <p class="subtle mail-line">info@bellearcstay.com</p>
     </div>
+  </div>
+</section>
+
+<section class="product-block" id="hutalink" aria-label="ふたりんく">
+  <div class="wrap">
+    <span class="tag reveal">準備中のアプリ</span>
+    <h2 class="product-name reveal">ふたりんく</h2>
+    <p class="subhead reveal">ふたりの予定を、ひとつのカレンダーに。</p>
+    <div class="ctas reveal"><a class="btn" href="hutalink/">詳しく見る</a></div>
+  </div>
+  <div class="stage reveal" aria-label="ふたりんくの画面">
+    <div class="phone"><img src="assets/screens/huta_week.jpg" alt="週の画面。ふたりの予定が左右に並び、2人とも空いている時間が出る" width="644" height="1400" loading="lazy"></div>
+    <div class="phone"><video data-autoplay muted loop playsinline preload="metadata" poster="assets/video/huta_now.jpg" width="600" height="1304" aria-label="NOW の画面。ロケットが飛んで、相手の居場所が新しくなる動き"><source src="assets/video/huta_now.mp4" type="video/mp4"></video></div>
+    <div class="phone"><img src="assets/screens/huta_photo.jpg" alt="週の画面。ふたりで撮った写真がカレンダーに飾られている" width="644" height="1400" loading="lazy"></div>
+  </div>
+</section>
+<p class="caption">画面は架空のデータで表示しています。</p>
+
+<section class="section center" id="news">
+  <div class="wrap">
+    <h2 class="headline md reveal">お知らせ</h2>
+    <ul class="news-list reveal">
+      <li><time datetime="2026-12-03">2026年12月3日</time><a href="news/kyo-netsu-development/">建設現場の資材発注・管理アプリ「KYO-NETSU」を開発しました</a></li>
+      <li><time datetime="2026-12-03">2026年12月3日</time><a href="news/material-ordering-app/">建設現場の資材発注を、紙と電話からアプリへ</a></li>
+    </ul>
+    <div class="ctas reveal"><a class="more" href="news/">お知らせの一覧</a></div>
   </div>
 </section>
 
@@ -121,7 +154,7 @@
     <p class="eyebrow reveal">私たちについて</p>
     <h2 class="headline md reveal">使う人の仕事から、<br>アプリをつくる。</h2>
     <p class="lead-text subtle reveal">紙や電話、表計算ソフトで回している仕事の流れを、使う人と一緒に確かめながら、アプリの形に置き換えていきます。つくって終わりにせず、使われながら良くしていきます。</p>
-    <div class="cols" style="text-align:left">
+    <div class="cols left">
       <div class="reveal"><h3>企画</h3><p>仕事の流れと困っていることを聞き取り、必要な機能を決めます。</p></div>
       <div class="reveal"><h3>開発</h3><p>iPhone・Android・ブラウザで使えるアプリをつくります。</p></div>
       <div class="reveal"><h3>提供・運用</h3><p>使い始めてからも、問い合わせへの対応と改善を続けます。</p></div>
@@ -137,7 +170,7 @@
         <tr><th scope="row">名称</th><td>Bellearc（ベルアーク）</td></tr>
         <tr><th scope="row">代表</th><td>呉屋 彩葉</td></tr>
         <tr><th scope="row">事業内容</th><td>業務用アプリの企画・開発・提供</td></tr>
-        <tr><th scope="row">提供中のアプリ</th><td>KYO-NETSU（建設現場の資材発注・管理アプリ）</td></tr>
+        <tr><th scope="row">アプリ</th><td>KYO-NETSU（建設現場の資材発注・管理アプリ。提供中）<br>ふたりんく（ふたりの共有カレンダー。App Store での公開に向けて準備中）</td></tr>
         <tr><th scope="row">連絡先</th><td><a href="mailto:info@bellearcstay.com">info@bellearcstay.com</a></td></tr>
       </tbody>
     </table>
@@ -156,6 +189,9 @@
         <li><a href="kyo-netsu/support/">サポート</a></li>
         <li><a href="kyo-netsu/privacy/">プライバシーポリシー</a></li>
       </ul></div>
+      <div><h4>ふたりんく</h4><ul>
+        <li><a href="hutalink/">アプリの紹介</a></li>
+      </ul></div>
       <div><h4>Bellearc</h4><ul>
         <li><a href="#about">私たちについて</a></li>
         <li><a href="#company">概要</a></li>
@@ -166,7 +202,7 @@
         <li><a href="mailto:info@bellearcstay.com">メールを送る</a></li>
       </ul></div>
     </div>
-    <p class="footer-note">KYO-NETSU は、導入先の会社の社内専用のアプリです。ご利用中の方のログイン・使い方のお困りごとは、社内の管理者にご連絡ください。<br>iPhone は、米国およびその他の国々で登録された Apple Inc. の商標です。iPhone 商標は、アイホン株式会社のライセンスにもとづき使用されています。</p>
+    <p class="footer-note">KYO-NETSU は、導入先の会社の社内専用のアプリです。ご利用中の方のログイン・使い方のお困りごとは、社内の管理者にご連絡ください。<br>iPhone は、米国およびその他の国々で登録された Apple Inc. の商標です。iPhone 商標は、アイホン株式会社のライセンスにもとづき使用されています。App Store は、Apple Inc. のサービスマークです。</p>
     <div class="footer-bottom"><span>&copy; <span data-year>2026</span> Bellearc</span></div>
   </div>
 </footer>

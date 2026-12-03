@@ -78,4 +78,64 @@
 
   var y = document.querySelector("[data-year]");
   if (y) y.textContent = String(new Date().getFullYear());
+
+  // 動画（音なし・くり返し）：見えている間だけ再生。動きを減らす設定では止めたまま（最初のコマを見せる）
+  var vids = Array.prototype.slice.call(document.querySelectorAll("video[data-autoplay]"));
+  var paused = reduce;
+  function playIf(v, visible) { if (!paused && visible) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else { v.pause(); } }
+  if (vids.length) {
+    var vis = new Map();
+    if ("IntersectionObserver" in window) {
+      var vio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { vis.set(e.target, e.isIntersecting); playIf(e.target, e.isIntersecting); });
+      }, { threshold: 0.25 });
+      vids.forEach(function (v) { vio.observe(v); });
+    } else { vids.forEach(function (v) { vis.set(v, true); playIf(v, true); }); }
+    var toggles = document.querySelectorAll("[data-video-toggle]");
+    var setLabel = function () { toggles.forEach(function (b) { b.textContent = paused ? "動画を再生する" : "動画を止める"; b.setAttribute("aria-pressed", paused ? "true" : "false"); }); };
+    toggles.forEach(function (b) {
+      b.addEventListener("click", function () { paused = !paused; vids.forEach(function (v) { playIf(v, vis.get(v) !== false); }); setLabel(); });
+    });
+    setLabel();
+  }
+
+  // KYO-NETSU：画面を切り替えて見せる（自動で進む。押すとその画面へ。止める・再生できる）
+  var tour = document.querySelector("[data-tour]");
+  if (tour) {
+    var img = tour.querySelector(".tour-screen img");
+    var btns = Array.prototype.slice.call(tour.querySelectorAll(".tour-steps button"));
+    var ctrl = tour.querySelector(".tour-ctrl");
+    var ms = 4500, idx = 0, timer = null, swap = null, running = !reduce;
+    tour.style.setProperty("--tour-ms", ms + "ms");
+    var show = function (i) {
+      idx = (i + btns.length) % btns.length;
+      btns.forEach(function (b, k) {
+        var bar = b.querySelector(".bar");
+        if (k === idx) { b.setAttribute("aria-current", "step"); } else { b.removeAttribute("aria-current"); }
+        if (bar) { bar.classList.remove("run"); }
+      });
+      var b = btns[idx];
+      // 続けて押されても、最後に選んだ画面だけを出す（前の切り替えの予約は取り消す）
+      clearTimeout(swap);
+      if (img && img.getAttribute("src") !== b.getAttribute("data-src")) {
+        img.classList.add("fade");
+        swap = setTimeout(function () { img.src = b.getAttribute("data-src"); img.alt = b.getAttribute("data-alt"); img.classList.remove("fade"); }, reduce ? 0 : 250);
+      }
+      // 進みの線は、次の描画のときに伸ばし始める（描画を無理に起こす書き方をやめた）
+      var bar = b.querySelector(".bar");
+      if (bar && running) { requestAnimationFrame(function () { requestAnimationFrame(function () { bar.classList.add("run"); }); }); }
+    };
+    var schedule = function () { clearTimeout(timer); if (running) timer = setTimeout(function () { show(idx + 1); schedule(); }, ms); };
+    var setCtrl = function () { if (ctrl) { ctrl.textContent = running ? "自動の切り替えを止める" : "自動で切り替える"; ctrl.setAttribute("aria-pressed", running ? "false" : "true"); } };
+    btns.forEach(function (b, k) { b.addEventListener("click", function () { running = false; clearTimeout(timer); show(k); setCtrl(); }); });
+    if (ctrl) ctrl.addEventListener("click", function () { running = !running; show(idx); schedule(); setCtrl(); });
+    // 画面に入ってから動かし始める
+    if ("IntersectionObserver" in window && running) {
+      var tio = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { tio.disconnect(); show(0); schedule(); }
+      }, { threshold: 0.3 });
+      tio.observe(tour);
+    } else { show(0); }
+    setCtrl();
+  }
 })();

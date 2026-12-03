@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KYO-NETSU - Bellearc_STAY</title>
 <meta name="description" content="KYO-NETSU は、建設現場の資材の発注・承認・製作・納品を管理する業務用の iPhone アプリです。">
@@ -13,12 +14,17 @@
 <meta property="og:site_name" content="Bellearc_STAY">
 <meta property="og:title" content="KYO-NETSU - Bellearc_STAY">
 <meta property="og:description" content="KYO-NETSU は、建設現場の資材の発注・承認・製作・納品を管理する業務用の iPhone アプリです。">
+<meta property="og:image" content="https://bellearcstay.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bellearc のロゴ">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/icon-48.png" type="image/png" sizes="48x48">
 <link rel="icon" href="../assets/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"KYO-NETSU","description":"建設現場の資材の発注・承認・製作・納品を管理する、社内専用の業務用 iPhone アプリ。","applicationCategory":"BusinessApplication","operatingSystem":"iOS","inLanguage":"ja","url":"https://bellearcstay.com/kyo-netsu/","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"publisher":{"@type":"Organization","name":"Bellearc","alternateName":"ベルアーク","url":"https://bellearcstay.com/"}}</script>
-<link rel="stylesheet" href="../style.css?v=2">
-<script src="../site.js?v=2" defer></script>
+<link rel="stylesheet" href="../style.css?v=4">
+<script src="../site.js?v=4" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -28,6 +34,7 @@
     <button class="menu-btn" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="site-nav"></button>
     <nav class="nav" id="site-nav" aria-label="サイト内">
       <a href="../#product">KYO-NETSU</a>
+      <a href="../hutalink/">ふたりんく</a>
       <a href="../#about">私たちについて</a>
       <a href="../#company">概要</a>
       <a href="../kyo-netsu/support/">サポート</a>
@@ -38,14 +45,43 @@
 <main id="main">
 <div class="page-title">
   <div class="wrap">
-    
-    <h1 class="headline reveal">KYO-NETSU</h1>
-    <p class="subhead subtle reveal">建設現場の資材発注を、ひとつのアプリで。</p>
+    <nav class="crumbs" aria-label="現在地"><ol><li><a href="../">ホーム</a></li><li><span aria-current="page">KYO-NETSU</span></li></ol></nav>
+    <h1 class="headline">KYO-NETSU</h1>
+    <p class="subhead subtle">建設現場の資材発注を、ひとつのアプリで。</p>
   </div>
 </div>
+<div class="stage reveal" aria-label="KYO-NETSU の画面">
+  <div class="phone"><img src="../assets/screens/06_order_form.jpg" alt="発注を作る画面。資材の一覧から選んで数を入れる" width="644" height="1400" loading="lazy"></div>
+  <div class="phone"><img src="../assets/screens/01_home.jpg" alt="ホームの画面。自分のタスクと、納期が近い順の発注が並ぶ" width="644" height="1400" loading="lazy"></div>
+  <div class="phone"><img src="../assets/screens/02_order_detail.jpg" alt="発注の詳細の画面" width="644" height="1400" loading="lazy"></div>
+</div>
+<p class="caption">画面は架空のデータで表示しています。</p>
+
+<section class="section alt" aria-labelledby="tour-title">
+  <div class="wrap center">
+    <h2 class="headline md reveal" id="tour-title">画面で見る、仕事の流れ。</h2>
+    <p class="subhead subtle reveal">番号を押すと、その画面に切り替わります。</p>
+  </div>
+  <div class="tour" data-tour>
+    <div class="tour-screen"><div class="phone"><img src="../assets/screens/06_order_form.jpg" alt="発注を作る画面。資材の一覧から選んで数を入れる" width="644" height="1400"></div></div>
+    <div>
+      <ol class="tour-steps">
+        <li><button type="button" data-src="../assets/screens/06_order_form.jpg" data-alt="発注を作る画面。資材の一覧から選んで数を入れる"><span class="no">1</span><strong>発注を作る</strong><span class="t">現場の担当者が、資材の一覧から選んで数を入れます。</span><span class="bar" aria-hidden="true"></span></button></li>
+        <li><button type="button" data-src="../assets/screens/05_my_orders.jpg" data-alt="自分の発注の画面。状態ごとの件数が並ぶ"><span class="no">2</span><strong>状態ごとに確かめる</strong><span class="t">出した発注が、管理の確認待ち・受付済み・製作中など、状態ごとにまとまります。</span><span class="bar" aria-hidden="true"></span></button></li>
+        <li><button type="button" data-src="../assets/screens/01_home.jpg" data-alt="ホームの画面。自分のタスクと、納期が近い順の発注が並ぶ"><span class="no">3</span><strong>納期の近い順に見る</strong><span class="t">ホームには、自分のタスクと、納期が近い発注が状態の札つきで並びます。</span><span class="bar" aria-hidden="true"></span></button></li>
+        <li><button type="button" data-src="../assets/screens/02_order_detail.jpg" data-alt="発注の詳細の画面"><span class="no">4</span><strong>発注の中身と進み</strong><span class="t">資材・数・納期・納品場所と、いまの状態を1つの画面で確かめられます。</span><span class="bar" aria-hidden="true"></span></button></li>
+        <li><button type="button" data-src="../assets/screens/03_project.jpg" data-alt="案件の画面。発注・タスク・チャット・資料・メンバーのタブが並ぶ"><span class="no">5</span><strong>案件ごとにまとめる</strong><span class="t">案件の中に、発注・タスク・チャット・資料・メンバーがまとまっています。</span><span class="bar" aria-hidden="true"></span></button></li>
+      </ol>
+      <button type="button" class="play-toggle tour-ctrl">自動の切り替えを止める</button>
+    </div>
+  </div>
+</section>
+
 <div class="doc">
   <div class="wrap">
-    <div class="status-strip reveal" style="padding:8px 0 40px" role="list" aria-label="発注の状態"><span class="chip"><span class="dot" style="background:#f0a020" aria-hidden="true"></span>管理の確認待ち</span><span class="chip-sep" aria-hidden="true">›</span><span class="chip"><span class="dot" style="background:#2f6fd6" aria-hidden="true"></span>製造の受付待ち</span><span class="chip-sep" aria-hidden="true">›</span><span class="chip"><span class="dot" style="background:#1f7a4d" aria-hidden="true"></span>受付済み</span><span class="chip-sep" aria-hidden="true">›</span><span class="chip"><span class="dot" style="background:#7a4b32" aria-hidden="true"></span>製作中</span><span class="chip-sep" aria-hidden="true">›</span><span class="chip"><span class="dot" style="background:#6b2fa8" aria-hidden="true"></span>完成・搬入待ち</span><span class="chip-sep" aria-hidden="true">›</span><span class="chip"><span class="dot" style="background:#e0b400" aria-hidden="true"></span>現場納品</span></div>
+    <h2 class="reveal">発注の状態</h2>
+    <p class="reveal">状態は、色と文字の両方で示します。色だけに頼らないので、見分けやすくなっています。</p>
+    <div class="status-strip in-doc reveal" role="list" aria-label="発注の状態"><span class="chip" role="listitem"><span class="dot c-amber" aria-hidden="true"></span>管理の確認待ち</span><span class="chip-sep" aria-hidden="true">›</span><span class="chip" role="listitem"><span class="dot c-blue" aria-hidden="true"></span>製造の受付待ち</span><span class="chip-sep" aria-hidden="true">›</span><span class="chip" role="listitem"><span class="dot c-green" aria-hidden="true"></span>受付済み</span><span class="chip-sep" aria-hidden="true">›</span><span class="chip" role="listitem"><span class="dot c-brown" aria-hidden="true"></span>製作中</span><span class="chip-sep" aria-hidden="true">›</span><span class="chip" role="listitem"><span class="dot c-purple" aria-hidden="true"></span>完成・搬入待ち</span><span class="chip-sep" aria-hidden="true">›</span><span class="chip" role="listitem"><span class="dot c-yellow" aria-hidden="true"></span>現場納品</span></div>
     <h2 class="reveal">できること</h2>
     <ul class="reveal">
       <li>現場の担当者が資材を発注し、承認・製作・納品までの進み具合を確かめられます。</li>
@@ -62,7 +98,7 @@
     </ul>
     <h2 class="reveal">ご利用について</h2>
     <p class="reveal">KYO-NETSU は、導入先の会社の社内専用のアプリです。一般の方はご利用いただけません。</p>
-    <div class="ctas reveal" style="justify-content:flex-start"><a class="more" href="support/">サポート</a><a class="more" href="privacy/">プライバシーポリシー</a></div>
+    <div class="ctas left reveal"><a class="more" href="support/">サポート</a><a class="more" href="privacy/">プライバシーポリシー</a></div>
   </div>
 </div>
 </main>
@@ -78,6 +114,9 @@
         <li><a href="../kyo-netsu/support/">サポート</a></li>
         <li><a href="../kyo-netsu/privacy/">プライバシーポリシー</a></li>
       </ul></div>
+      <div><h4>ふたりんく</h4><ul>
+        <li><a href="../hutalink/">アプリの紹介</a></li>
+      </ul></div>
       <div><h4>Bellearc</h4><ul>
         <li><a href="../#about">私たちについて</a></li>
         <li><a href="../#company">概要</a></li>
@@ -88,7 +127,7 @@
         <li><a href="mailto:info@bellearcstay.com">メールを送る</a></li>
       </ul></div>
     </div>
-    <p class="footer-note">KYO-NETSU は、導入先の会社の社内専用のアプリです。ご利用中の方のログイン・使い方のお困りごとは、社内の管理者にご連絡ください。<br>iPhone は、米国およびその他の国々で登録された Apple Inc. の商標です。iPhone 商標は、アイホン株式会社のライセンスにもとづき使用されています。</p>
+    <p class="footer-note">KYO-NETSU は、導入先の会社の社内専用のアプリです。ご利用中の方のログイン・使い方のお困りごとは、社内の管理者にご連絡ください。<br>iPhone は、米国およびその他の国々で登録された Apple Inc. の商標です。iPhone 商標は、アイホン株式会社のライセンスにもとづき使用されています。App Store は、Apple Inc. のサービスマークです。</p>
     <div class="footer-bottom"><span>&copy; <span data-year>2026</span> Bellearc</span></div>
   </div>
 </footer>

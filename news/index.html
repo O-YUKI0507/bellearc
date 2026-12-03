@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>お知らせ - Bellearc_STAY</title>
 <meta name="description" content="Bellearc（ベルアーク）からのお知らせと、建設現場の業務アプリについての記事です。">
@@ -13,12 +14,17 @@
 <meta property="og:site_name" content="Bellearc_STAY">
 <meta property="og:title" content="お知らせ - Bellearc_STAY">
 <meta property="og:description" content="Bellearc（ベルアーク）からのお知らせと、建設現場の業務アプリについての記事です。">
+<meta property="og:image" content="https://bellearcstay.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bellearc のロゴ">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/icon-48.png" type="image/png" sizes="48x48">
 <link rel="icon" href="../assets/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"お知らせ","url":"https://bellearcstay.com/news/","publisher":{"@type":"Organization","name":"Bellearc","alternateName":"ベルアーク","url":"https://bellearcstay.com/"}}</script>
-<link rel="stylesheet" href="../style.css?v=2">
-<script src="../site.js?v=2" defer></script>
+<link rel="stylesheet" href="../style.css?v=4">
+<script src="../site.js?v=4" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -28,6 +34,7 @@
     <button class="menu-btn" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="site-nav"></button>
     <nav class="nav" id="site-nav" aria-label="サイト内">
       <a href="../#product">KYO-NETSU</a>
+      <a href="../hutalink/">ふたりんく</a>
       <a href="../#about">私たちについて</a>
       <a href="../#company">概要</a>
       <a href="../kyo-netsu/support/">サポート</a>
@@ -38,8 +45,9 @@
 <main id="main">
 <div class="page-title">
   <div class="wrap">
-    <h1 class="headline reveal">お知らせ</h1>
-    <p class="subhead subtle reveal">Bellearc からのお知らせと記事です。</p>
+    <nav class="crumbs" aria-label="現在地"><ol><li><a href="../">ホーム</a></li><li><span aria-current="page">お知らせ</span></li></ol></nav>
+    <h1 class="headline">お知らせ</h1>
+    <p class="subhead subtle">Bellearc からのお知らせと記事です。</p>
   </div>
 </div>
 <div class="doc">
@@ -63,6 +71,9 @@
         <li><a href="../kyo-netsu/support/">サポート</a></li>
         <li><a href="../kyo-netsu/privacy/">プライバシーポリシー</a></li>
       </ul></div>
+      <div><h4>ふたりんく</h4><ul>
+        <li><a href="../hutalink/">アプリの紹介</a></li>
+      </ul></div>
       <div><h4>Bellearc</h4><ul>
         <li><a href="../#about">私たちについて</a></li>
         <li><a href="../#company">概要</a></li>
@@ -73,7 +84,7 @@
         <li><a href="mailto:info@bellearcstay.com">メールを送る</a></li>
       </ul></div>
     </div>
-    <p class="footer-note">KYO-NETSU は、導入先の会社の社内専用のアプリです。ご利用中の方のログイン・使い方のお困りごとは、社内の管理者にご連絡ください。<br>iPhone は、米国およびその他の国々で登録された Apple Inc. の商標です。iPhone 商標は、アイホン株式会社のライセンスにもとづき使用されています。</p>
+    <p class="footer-note">KYO-NETSU は、導入先の会社の社内専用のアプリです。ご利用中の方のログイン・使い方のお困りごとは、社内の管理者にご連絡ください。<br>iPhone は、米国およびその他の国々で登録された Apple Inc. の商標です。iPhone 商標は、アイホン株式会社のライセンスにもとづき使用されています。App Store は、Apple Inc. のサービスマークです。</p>
     <div class="footer-bottom"><span>&copy; <span data-year>2026</span> Bellearc</span></div>
   </div>
 </footer>
