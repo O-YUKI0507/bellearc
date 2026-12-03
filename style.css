@@ -8,7 +8,7 @@
   --bg-alt: #eef0f9;            /* ロゴの色を薄めた地 */
   --tile: #f1f2f9;
   --text: #17182a;              /* 少し青みのある黒 */
-  --muted: #5d6075;
+  --muted: #575a6f;
   --line: #d9dcec;
   --link: #3d4b9c;              /* ロゴの色を濃くした青紫 */
   --btn: #17182a;
@@ -328,3 +328,81 @@ a:hover { text-decoration: underline; }
 .apps .subhead { font-size: 17px; margin-top: 6px; }
 .app-rail { margin-top: 24px; }
 @media (max-width: 734px) { .apps { padding-top: 32px; } .app-rail { margin-top: 20px; } }
+
+/* ---------- 追加（2026-12-04）：どの端末でも読みやすく ---------- */
+/* 文字の色を3段階に：見出し（--text）・小見出し（--sub）・本文（--body）。補足は --muted */
+:root { --sub: #34408a; --body: #2f3146; --card: #f3f4fa; --card-line: #e1e4f1; --mark: #8a97d6; }
+@media (prefers-color-scheme: dark) {
+  :root { --sub: #c6cff5; --body: #d5d8ea; --card: #151829; --card-line: #262a46; --mark: #8f9bd8; }
+}
+main p, main li, main dd { color: var(--body); }
+
+/* 改行：句読点や小さい「っ」を行の頭に置かず、最後の行に1〜2文字だけ残さない */
+body { line-break: strict; }
+p, li, dd { text-wrap: pretty; }
+/* 折り返し：site.js が「の・を・に・、」などの後ろに折り返しの印（<wbr>）を入れた文だけ、印の所で折り返す。
+   入りきらない長い言葉だけは、はみ出さないように途中で折る。JS がない時はふつうの折り返し */
+.js .phrase { word-break: keep-all; overflow-wrap: anywhere; }
+.js .phrase-auto { word-break: auto-phrase; }
+/* 長い段落は、本と同じように両端をそろえる（左にそろえた本文のときだけ） */
+.doc .long, .card .long { text-align: justify; }
+/* 長い段落は Chrome の言葉の切れ目の折り返しも使わない（右端をそろえるため） */
+.long { word-break: normal; text-wrap: wrap; }
+/* Safari の pretty は段落全体の行の長さを変えるので、長い段落では使わない（右端をそろえる・行を詰めるのを優先） */
+
+/* 小見出しの色 */
+.doc h2, .card h2, .cols h3, .help-tile h2, .flow-steps h3 { color: var(--sub); }
+
+/* 詳細ページ：まとまりごとに、文字を邪魔しない薄い地のカードに入れる */
+.doc { line-height: 1.85; }
+.card { background: var(--card); border: 1px solid var(--card-line); border-radius: 20px; padding: 30px 32px; margin: 0 0 20px; }
+.doc .card h2 { margin: 0 0 14px; font-size: 22px; }
+.card > * { margin-top: 0; margin-bottom: 0; }
+.card > * + * { margin-top: 14px; }
+.card .notice { background: var(--bg); margin: 18px 0 0; }
+.card dl > div:last-child { border-bottom: 0; }
+/* 記事・ポリシーの最初の段落（カードの前の前置き） */
+.doc .wrap > p:first-child { font-size: 18px; margin: 0 0 28px; }
+.card .ctas.left { margin-top: 18px; }
+.card .status-strip.in-doc { padding: 18px 0 4px; justify-content: flex-start; }
+.card .status-strip .chip { background: var(--bg); }
+/* 箇条書きの印を、ロゴの色の小さな丸に */
+.doc ul { list-style: none; padding: 0; margin: 0; }
+.doc li { position: relative; padding-left: 1.3em; margin: 0; }
+.doc li + li { margin-top: 10px; }
+.doc li::before { content: ""; position: absolute; left: .2em; top: .78em; width: 7px; height: 7px; border-radius: 50%; background: var(--mark); }
+/* 本文の中のリンクは下線つき（色だけで見分けさせない） */
+.doc p a, .doc li a, .doc dd a { text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 600px) {
+  .card { padding: 24px 20px; border-radius: 18px; margin-bottom: 14px; }
+  .doc .card h2 { font-size: 20px; }
+}
+/* とても狭い画面（320px ほど）では、カードの外と中の余白を少し詰めて、1行の文字数を確保する */
+@media (max-width: 400px) {
+  .doc .wrap { padding: 0 14px; }
+  .card { padding: 22px 18px; }
+}
+/* お知らせの記事の題は長いので、小さめにして言葉の途中で切れにくくする */
+.page-title .headline.article-title { font-size: clamp(28px, 4.4vw, 44px); line-height: 1.25; }
+
+/* ---------- 追加（2026-12-04）：後ろでゆっくり漂う色のにじみ（ロゴの薄紫・青みの灰色・藤色） ---------- */
+:root { --mist-a: rgba(185, 197, 235, .45); --mist-b: rgba(195, 211, 234, .4); --mist-c: rgba(226, 213, 238, .4); }
+@media (prefers-color-scheme: dark) {
+  :root { --mist-a: rgba(61, 75, 156, .3); --mist-b: rgba(37, 73, 110, .26); --mist-c: rgba(75, 58, 126, .22); }
+}
+/* 位置と大きさ（transform）だけを動かすので、スマホの負担が軽い。動きを減らす設定では止まる（上の reduce の決まり） */
+.bg-mist { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.bg-mist span {
+  position: absolute; width: 90vmax; height: 90vmax; border-radius: 50%;
+  background: radial-gradient(circle closest-side, var(--mist) 0%, transparent 100%);
+  will-change: transform; animation: mist-float 60s ease-in-out infinite alternate;
+}
+.bg-mist span:nth-child(1) { --mist: var(--mist-a); left: -35vmax; top: -40vmax; }
+.bg-mist span:nth-child(2) { --mist: var(--mist-b); right: -40vmax; top: 5vmax; animation-duration: 75s; animation-delay: -20s; }
+.bg-mist span:nth-child(3) { --mist: var(--mist-c); left: -10vmax; bottom: -50vmax; animation-duration: 90s; animation-delay: -45s; }
+@keyframes mist-float {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(12vmax, 6vmax, 0) scale(1.08); }
+  66% { transform: translate3d(-6vmax, 12vmax, 0) scale(.94); }
+  100% { transform: translate3d(8vmax, -6vmax, 0) scale(1.04); }
+}

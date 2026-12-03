@@ -76,6 +76,60 @@
     Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
   }
 
+  // 日本語の文を、言葉の切れ目で折り返す。
+  // Chrome などは CSS の auto-phrase で自分で切れ目を見つける。対応していない Safari などでは、
+  // 「の・を・に・、」などの後ろに折り返しの印（<wbr>）を入れ、CSS で印の所だけで折り返す。
+  // 文字を足すだけで、ページの文は変えない（innerHTML は使わない）
+  var phraseSel = ".headline, .subhead, .product-name, .app-lead, .lead-text, .tile h3, .tile p, .cols h3, .cols p, " +
+    ".feature-row h2, .feature-row p, .flow-steps h3, .flow-steps p, .tour-steps strong, .tour-steps .t, " +
+    ".doc h2, .doc p, .doc li, .doc dd, .help-tile h2, .help-tile p, .news-list a, .caption";
+  // 短い文（50文字まで）だけを言葉の切れ目で折る。長い段落はふつうの折り返しのまま、CSS で両端をそろえる
+  var phraseEls = [];
+  document.querySelectorAll(phraseSel).forEach(function (el) {
+    if (el.textContent.replace(/\s+/g, "").length <= 50) { phraseEls.push(el); } else { el.classList.add("long"); }
+  });
+  if (window.CSS && CSS.supports && CSS.supports("word-break", "auto-phrase")) {
+    phraseEls.forEach(function (el) { el.classList.add("phrase-auto"); });
+  } else {
+    var HIRA = /[ぁ-ゟ]/, WORD = /[一-鿿々゠-ヿA-Za-z0-9０-９（「]/;
+    var PARTICLE = "のをにがはでともへやからてどる";
+    var AFTER = "、。・）」！？";
+    var CLOSE = "、。・）」！？ー";
+    var canBreak = function (t, i) {
+      var p = t.charAt(i - 1), c = t.charAt(i);
+      if (CLOSE.indexOf(c) >= 0 || /\s/.test(c) || /\s/.test(p)) return false;
+      // 「」の後ろの「を・は」などは、前の言葉から離さない
+      if ((p === "」" || p === "）") && HIRA.test(c)) return false;
+      if (AFTER.indexOf(p) >= 0) return true;
+      // かぎかっこ・かっこの前でも折り返せる（「」の中の言葉は1つにまとめる）
+      if ((c === "「" || c === "（") && "「（".indexOf(p) < 0) return true;
+      if (!HIRA.test(p) || !WORD.test(c)) return false;
+      // 頭の「お」「ご」（お知らせ・ご利用）は、後ろの言葉と離さない
+      if ((p === "お" || p === "ご") && !HIRA.test(t.charAt(i - 2))) return false;
+      // 「その画面」「この案件」なども、離さない
+      if (p === "の" && "こそあど".indexOf(t.charAt(i - 2)) >= 0 && !HIRA.test(t.charAt(i - 3))) return false;
+      return PARTICLE.indexOf(p) >= 0;
+    };
+    phraseEls.forEach(function (el) {
+      var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+      var nodes = [], n;
+      while ((n = walker.nextNode())) nodes.push(n);
+      nodes.forEach(function (node) {
+        var t = node.nodeValue, start = 0, frag = null;
+        for (var i = 1; i < t.length; i++) {
+          if (canBreak(t, i)) {
+            frag = frag || document.createDocumentFragment();
+            frag.appendChild(document.createTextNode(t.slice(start, i)));
+            frag.appendChild(document.createElement("wbr"));
+            start = i;
+          }
+        }
+        if (frag) { frag.appendChild(document.createTextNode(t.slice(start))); node.parentNode.replaceChild(frag, node); }
+      });
+      el.classList.add("phrase");
+    });
+  }
+
   var y = document.querySelector("[data-year]");
   if (y) y.textContent = String(new Date().getFullYear());
 
