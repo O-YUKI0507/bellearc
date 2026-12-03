@@ -110,7 +110,7 @@ a:hover { text-decoration: underline; }
 
 /* ---------- 製品のブロック（全幅） ---------- */
 .product-block { margin-top: 88px; background: var(--bg-alt); padding: 72px 0 0; text-align: center; overflow: hidden; }
-.product-block .tag { display: inline-block; font-size: 14px; font-weight: 600; color: var(--link); background: var(--bg); border: 1px solid var(--line); padding: 3px 12px; border-radius: 6px; letter-spacing: .06em; margin-bottom: 14px; }
+.product-block .tag, .app-card .tag { display: inline-block; font-size: 14px; font-weight: 600; color: var(--link); background: var(--bg); border: 1px solid var(--line); padding: 3px 12px; border-radius: 6px; letter-spacing: .06em; margin-bottom: 14px; }
 .product-name { font-size: clamp(44px, 8vw, 96px); font-weight: 700; letter-spacing: .02em; line-height: 1.05; margin: 0; }
 
 /* 状態の札（文字で組む。アプリの「状態は色＋絵＋文字」に合わせる） */
@@ -298,3 +298,33 @@ a:hover { text-decoration: underline; }
 .tour-ctrl { margin-top: 14px; }
 @media (max-width: 760px) { .tour { grid-template-columns: 1fr; gap: 24px; padding-top: 40px; } .tour-screen .phone { margin: 0 auto; width: 250px; } }
 @media (prefers-reduced-motion: reduce) { .tour-steps .bar { display: none; } }
+
+/* トップ：つくっているアプリの一覧（増えたら横にスクロール。スマホは最初から横にスワイプ） */
+.apps { padding: 72px 0 8px; text-align: center; }
+.apps .subhead { margin-top: 10px; }
+.app-rail { list-style: none; display: flex; gap: 12px; max-width: 1180px; margin: 44px auto 0; padding: 0 12px 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; overscroll-behavior-x: contain; }
+.app-card { flex: 1 0 440px; scroll-snap-align: center; background: var(--tile); border-radius: 24px; padding: 48px 28px 0; display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden; }
+.app-name { font-size: clamp(36px, 4.6vw, 52px); font-weight: 700; letter-spacing: .02em; line-height: 1.1; margin: 12px 0 0; }
+.app-lead { font-size: 20px; font-weight: 600; margin: 10px 0 0; word-break: auto-phrase; text-wrap: balance; }
+.app-meta { font-size: 15px; color: var(--muted); margin: 6px 0 0; }
+.app-card .ctas { margin-top: 20px; }
+.app-card .phone-clip { margin-top: auto; padding-top: 36px; height: 380px; overflow: hidden; }
+.app-card .phone { width: 260px; }
+@media (max-width: 734px) {
+  .apps { padding-top: 56px; }
+  .app-rail { margin-top: 32px; padding: 0 7% 10px; scroll-padding: 0 7%; }
+  .app-card { flex: 0 0 86%; padding: 40px 20px 0; }
+  .app-card .phone { width: 220px; }
+  .app-card .phone-clip { height: 320px; }
+}
+/* トップの最初の一画面に、アプリのカードの頭が入るように見出しを詰める */
+.hero { padding-top: 36px; }
+.hero .logo-stage { width: min(150px, 38vw); margin-bottom: 22px; }
+.hero .logo-stage img { border-radius: 20px; }
+.hero .headline { font-size: clamp(36px, 5vw, 60px); }
+.hero .ctas { margin-top: 16px; }
+.apps { padding-top: 40px; }
+.apps .headline { font-size: clamp(26px, 3vw, 34px); }
+.apps .subhead { font-size: 17px; margin-top: 6px; }
+.app-rail { margin-top: 24px; }
+@media (max-width: 734px) { .apps { padding-top: 32px; } .app-rail { margin-top: 20px; } }
