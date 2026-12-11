@@ -82,7 +82,7 @@
   // 文字を足すだけで、ページの文は変えない（innerHTML は使わない）
   var phraseSel = ".headline, .subhead, .product-name, .app-lead, .lead-text, .tile h3, .tile p, .cols h3, .cols p, " +
     ".feature-row h2, .feature-row p, .flow-steps h3, .flow-steps p, .tour-steps strong, .tour-steps .t, " +
-    ".doc h2, .doc p, .doc li, .doc dd, .help-tile h2, .help-tile p, .news-list a, .caption";
+    ".doc h2, .doc p, .doc li, .doc dd, .doc th, .doc td, .help-tile h2, .help-tile p, .news-list a, .caption";
   // 短い文（50文字まで）だけを言葉の切れ目で折る。長い段落はふつうの折り返しのまま、CSS で両端をそろえる
   var phraseEls = [];
   document.querySelectorAll(phraseSel).forEach(function (el) {

@@ -212,6 +212,9 @@ a:hover { text-decoration: underline; }
 .table-scroll:focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
 .data-table { border-collapse: collapse; width: 100%; min-width: 580px; font-size: 15px; line-height: 1.6; }
 .data-table tbody th { width: 7.5em; }
+/* 表の中は、折り返しの印の所でだけ折る（anywhere だと列の幅が縮み、言葉が細かく切れる） */
+.js .data-table .phrase { overflow-wrap: break-word; }
+.data-table .long { text-align: left; }
 .data-table th, .data-table td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--card-line); border-right: 1px solid var(--card-line); color: var(--body); }
 .data-table th { color: var(--sub); font-weight: 600; }
 .data-table thead th { background: var(--bg-alt); }

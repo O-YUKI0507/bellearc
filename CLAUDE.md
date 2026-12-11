@@ -33,7 +33,7 @@
 - 外部の読み込みはしない（フォント・計測・広告もなし）。
 - 全ページの CSP：`default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests`
 - HTML に `style=` 属性・`<style>`・インラインの JS を書かない。`innerHTML`・`eval` を使わない。
-- CSS・JS を変えたら、全ページの `style.css?v=N`・`site.js?v=N` の番号を上げる（今は style v=8、site.js v=5）。番号を上げたらこの行も直す。
+- CSS・JS を変えたら、全ページの `style.css?v=N`・`site.js?v=N` の番号を上げる（今は style v=9、site.js v=6）。番号を上げたらこの行も直す。
 
 ## 確かめ方
 - このフォルダで `python3 -m http.server 8765` を動かし、アプリ内のブラウザでパソコン（1280×800）とスマホ（375×812）の両方を見る。
