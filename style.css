@@ -433,3 +433,6 @@ p, li, dd { text-wrap: pretty; }
   .app-card { flex-basis: 360px; }
   .app-name { font-size: clamp(36px, 3.6vw, 46px); }
 }
+
+/* ---------- 追加（2026-12-11）：文を短く分けたときの、段落どうしのすき間 ---------- */
+.feature-row p + p, .help-tile p + p { margin-top: .5em; }
