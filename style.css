@@ -427,3 +427,9 @@ p, li, dd { text-wrap: pretty; }
 .profile .history .when { color: var(--muted); font-variant-numeric: tabular-nums; }
 .profile .history-note { margin: 12px 0 0; font-size: 15px; color: var(--muted); }
 @media (max-width: 600px) { .profile .history li { grid-template-columns: 1fr; gap: 0; } }
+
+/* ---------- 追加（2026-12-11）：アプリが3つになったので、PC では3枚を並べて見せる ---------- */
+@media (min-width: 735px) {
+  .app-card { flex-basis: 360px; }
+  .app-name { font-size: clamp(36px, 3.6vw, 46px); }
+}
