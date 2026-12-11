@@ -436,3 +436,6 @@ p, li, dd { text-wrap: pretty; }
 
 /* ---------- 追加（2026-12-11）：文を短く分けたときの、段落どうしのすき間 ---------- */
 .feature-row p + p, .help-tile p + p { margin-top: .5em; }
+
+/* ---------- 追加（2026-12-11）：左寄せの本文は、言葉の切れ目で折りつつ行をいっぱいまで使う（pretty だと1行目が短くなり右が空く） ---------- */
+.js .doc .phrase, .js .doc .phrase-auto { text-wrap: wrap; }
